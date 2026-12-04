@@ -1,0 +1,23 @@
+# Generated practice rounds: created by `lab.py init`, including reset backups
+# (work/roundN_backup_*). They contain your edits, logs, and runtime state.
+work/
+
+# Runtime state and logs, if they ever end up outside work/
+runtime/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Personal round notes (optional: delete this line to commit your notes)
+notes/

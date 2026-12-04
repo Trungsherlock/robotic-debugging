@@ -1,7 +1,9 @@
 # Assignments
 
-Each round is a support ticket from a customer site. For each one: reproduce the
-symptom, find the root cause, make the smallest fix, and prove the cell recovered.
+Each round is a support ticket from Harbor Lane Distribution (see
+[SCENARIO.md](SCENARIO.md)). For each one: reproduce the symptom, find the root
+cause, make the smallest fix, and prove the cell recovered. The full ticket, with
+who reported it and what changed, is in `work/roundN/INCIDENT.md` after `init`.
 For how to start and stop rounds, see the [README](../README.md).
 
 ## The rounds
@@ -59,6 +61,9 @@ is the deliverable.
 5. **Verification:** the `check` result, and anything you are still unsure about or
    would watch afterwards.
 
+Then write a 3–4 sentence plain-language reply to the person who opened the ticket.
+[SCENARIO.md](SCENARIO.md) has an example.
+
 Template:
 
 ```md
@@ -70,6 +75,7 @@ Template:
 - Fix:
 - Verification:
 - Follow-up / prevention:
+- Reply to reporter:
 ```
 
 ## Progress tracker

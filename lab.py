@@ -32,6 +32,47 @@ BRIEFS = {
           'the robot does no work. Technician note: new camera x-offset measured at 40 mm.'),
     '8': 'After a network-tuning change, the robot application reports an error on every cycle.'}
 
+# Full tickets written into INCIDENT.md. See docs/SCENARIO.md for the setting.
+TICKETS = {
+    '1': ('Dana Okafor, site operator (morning shift)', 'Monday 06:10', 'High',
+          "Came in this morning and the cell dashboard is green, but the arm isn't picking "
+          "anything. Boxes are piling up on the conveyor. We restarted the robot app twice and "
+          "nothing changed. Customer IT installed an update for the new controller software "
+          "on Friday afternoon. Could it be the conveyor sensor? It was dusty last week."),
+    '2': ('Luis Ferreira, site operator (night shift)', 'Wednesday 23:40', 'High',
+          "Every time we restart the cell it picks a few boxes, then just stops. No alarm. "
+          "The camera's frame number on the screen keeps going up, so the camera is fine. "
+          "The camera vendor pushed a software patch to the camera module yesterday."),
+    '3': ('Priya Raman, customer process engineer', 'Tuesday 14:05', 'Medium',
+          "We switched to a new product today, so I updated the box weight in the job "
+          "settings. Since then the robot application won't stay running: it starts and "
+          "quits. The new boxes are heavier than the old ones. Maybe they're too heavy for "
+          "the gripper?"),
+    '4': ('Marcus Bell, systems integrator', 'Thursday 09:30', 'High',
+          "The robot app is running and trying to move, but the controller rejects every "
+          "move. A contractor tidied up the robot application code last week. The drop-off "
+          "position hasn't changed. Can you just raise the controller's workspace limit a "
+          "bit so it accepts the moves? We need the line running."),
+    '5': ('Grace Liu, operations manager', 'Friday 16:20', 'Medium',
+          "Output from this cell is way down. We normally do about 7,000 boxes an hour, and "
+          "this week it's been closer to 1,800. There are no alarms, and the arm looks like "
+          "it's working, just slowly with lots of waiting. Customer IT did routine "
+          "maintenance on the cell PC last weekend. The floor team thinks the arm is wearing out."),
+    '6': ('Sam Novak, night-shift lead', 'Sunday 02:45', 'Critical',
+          "A storm knocked the building's power out at about 02:00. When it came back, the "
+          "camera and controller started normally, but the robot application quits about a "
+          "second after starting. We power-cycled the cell PC twice and it's the same. "
+          "Could the power surge have damaged something?"),
+    '7': ('Ana Costa, field technician', 'Wednesday 11:15', 'High',
+          "Replaced camera CAM-A1093 (cracked lens) with the new model, CAM-B2207. Installed "
+          "the calibration file that came with the new camera, using the vendor's install "
+          "tool from a USB stick. I measured the new camera's x-offset at 40 mm. The robot "
+          "app runs but the arm does nothing. Maybe the new camera is defective?"),
+    '8': ('Omar Haddad, customer IT', 'Tuesday 08:50', 'High',
+          "Our network team did some tuning on the cell PC last night as part of a site-wide "
+          "latency project. This morning the robot application logs an error on every "
+          "cycle. Probably the network switch in that area. Should we replace it?")}
+
 
 def unused_pid():
     """A PID that is not currently running (Linux); any number elsewhere."""
@@ -131,9 +172,18 @@ def init_case(number, reset=False):
     elif number == '8':
         cfg['controller']['timeout_s'] = 0.05
     common.write_json(folder / 'config.json', cfg)
+    reporter, opened, priority, message = TICKETS[number]
     (folder / 'INCIDENT.md').write_text(
-        '# Round ' + number + '\n\n' + BRIEFS[number] +
-        '\n\nFind the cause, make a small fix, and verify recovery. System facts: docs/SYSTEM_OVERVIEW.md. Rules: docs/ASSIGNMENTS.md.\n',
+        '# Ticket HL-' + str(1040 + int(number)) + ' (round ' + number + ')\n\n'
+        '**Summary:** ' + BRIEFS[number] + '\n\n'
+        '| Site | Reported by | Opened | Priority |\n|---|---|---|---|\n'
+        '| Harbor Lane Distribution, packing line 3 | ' + reporter + ' | ' + opened +
+        ' | ' + priority + ' |\n\n'
+        '> ' + message + '\n\n'
+        '---\n\nYour task: find the root cause, make the smallest safe fix, and verify with\n'
+        '`python lab.py check ' + number + '`. Then write the five-point write-up and a short\n'
+        'reply to the reporter (docs/ASSIGNMENTS.md, docs/SCENARIO.md).\n'
+        'System facts: docs/SYSTEM_OVERVIEW.md.\n',
         encoding='utf-8')
     print('Prepared', folder)
     print(BRIEFS[number])

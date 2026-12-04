@@ -12,6 +12,7 @@ These are original practice exercises, not Tutor Intelligence interview question
 | File | Purpose | Read it... |
 |---|---|---|
 | [README.md](README.md) | Setup and how to run the lab | First |
+| [docs/SCENARIO.md](docs/SCENARIO.md) | The story: your role, the customer site, who opens tickets | Once, before round 1 |
 | [docs/ASSIGNMENTS.md](docs/ASSIGNMENTS.md) | The 8 rounds, the rules, what to hand in | Before each round |
 | [docs/SYSTEM_OVERVIEW.md](docs/SYSTEM_OVERVIEW.md) | How the system is supposed to work | During a round (allowed) |
 | [docs/LINUX_COMMANDS.md](docs/LINUX_COMMANDS.md) | Command cheat sheet for investigating | During a round (allowed) |
